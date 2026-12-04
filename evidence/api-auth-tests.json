@@ -1,0 +1,175 @@
+[
+  {
+    "name": "depositpaid_no_string",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1043,
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 100,
+      "depositpaid": "no",
+      "bookingdates": {
+        "checkin": "2026-03-10",
+        "checkout": "2026-03-12"
+      },
+      "additionalneeds": "none"
+    },
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "res_body": "{\"bookingid\":1575,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}}",
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8"
+    }
+  },
+  {
+    "name": "depositpaid_no_readback",
+    "method": "GET",
+    "url": "/booking/1575",
+    "status": 200,
+    "time_ms": 1012,
+    "req_body": null,
+    "req_headers": {
+      "Accept": "application/json"
+    },
+    "res_body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}",
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8"
+    }
+  },
+  {
+    "name": "auth_valid",
+    "method": "POST",
+    "url": "/auth",
+    "status": 200,
+    "time_ms": 1021,
+    "req_body": {
+      "username": "admin",
+      "password": "password123"
+    },
+    "req_headers": {
+      "Content-Type": "application/json"
+    },
+    "res_body": "{\"token\":\"14940a162884ab0\"}",
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8"
+    }
+  },
+  {
+    "name": "auth_wrong_password",
+    "method": "POST",
+    "url": "/auth",
+    "status": 200,
+    "time_ms": 1121,
+    "req_body": {
+      "username": "admin",
+      "password": "wrong"
+    },
+    "req_headers": {
+      "Content-Type": "application/json"
+    },
+    "res_body": "{\"reason\":\"Bad credentials\"}",
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8"
+    }
+  },
+  {
+    "name": "auth_missing_password",
+    "method": "POST",
+    "url": "/auth",
+    "status": 200,
+    "time_ms": 1012,
+    "req_body": {
+      "username": "admin"
+    },
+    "req_headers": {
+      "Content-Type": "application/json"
+    },
+    "res_body": "{\"reason\":\"Bad credentials\"}",
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8"
+    }
+  },
+  {
+    "name": "auth_empty_body",
+    "method": "POST",
+    "url": "/auth",
+    "status": 200,
+    "time_ms": 1032,
+    "req_body": {},
+    "req_headers": {
+      "Content-Type": "application/json"
+    },
+    "res_body": "{\"reason\":\"Bad credentials\"}",
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8"
+    }
+  },
+  {
+    "name": "auth_wrong_username",
+    "method": "POST",
+    "url": "/auth",
+    "status": 200,
+    "time_ms": 1021,
+    "req_body": {
+      "username": "notadmin",
+      "password": "password123"
+    },
+    "req_headers": {
+      "Content-Type": "application/json"
+    },
+    "res_body": "{\"reason\":\"Bad credentials\"}",
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8"
+    }
+  },
+  {
+    "name": "delete_no_auth",
+    "method": "DELETE",
+    "url": "/booking/1",
+    "status": 403,
+    "time_ms": 1010,
+    "req_body": null,
+    "req_headers": {
+      "Accept": "application/json"
+    },
+    "res_body": "Forbidden",
+    "res_headers": {
+      "content-type": "text/plain; charset=utf-8"
+    }
+  },
+  {
+    "name": "delete_wrong_basic",
+    "method": "DELETE",
+    "url": "/booking/1",
+    "status": 403,
+    "time_ms": 1019,
+    "req_body": null,
+    "req_headers": {
+      "Authorization": "Basic YmFkOnBhc3M=",
+      "Accept": "application/json"
+    },
+    "res_body": "Forbidden",
+    "res_headers": {
+      "content-type": "text/plain; charset=utf-8"
+    }
+  },
+  {
+    "name": "delete_wrong_cookie",
+    "method": "DELETE",
+    "url": "/booking/1",
+    "status": 403,
+    "time_ms": 1003,
+    "req_body": null,
+    "req_headers": {
+      "Accept": "application/json"
+    },
+    "res_body": "Forbidden",
+    "res_headers": {
+      "content-type": "text/plain; charset=utf-8"
+    }
+  }
+]

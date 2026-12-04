@@ -1,0 +1,275 @@
+[
+  {
+    "name": "baseline_valid",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1133,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 100,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-03-10",
+        "checkout": "2026-03-12"
+      },
+      "additionalneeds": "Breakfast"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"c5-6ESYcCFZvMTJqph1ZWgfz249DL8\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1093,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"Breakfast\"}}"
+  },
+  {
+    "name": "checkout_before_checkin",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1048,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 100,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-03-10",
+        "checkout": "2026-03-05"
+      },
+      "additionalneeds": "none"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"c0-maLwnBT/fwNIbYAjE7uGBhkAf2I\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1100,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-05\"},\"additionalneeds\":\"none\"}}"
+  },
+  {
+    "name": "same_day_checkin_checkout",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1062,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 100,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-03-20",
+        "checkout": "2026-03-20"
+      },
+      "additionalneeds": "none"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"c1-8r66H2eMXwS0HOoPWbvJOHfoQrk\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1105,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2026-03-20\",\"checkout\":\"2026-03-20\"},\"additionalneeds\":\"none\"}}"
+  },
+  {
+    "name": "negative_totalprice",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1064,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": -500,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-03-10",
+        "checkout": "2026-03-12"
+      },
+      "additionalneeds": "none"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"c1-6l6F7tLAjbyIkykIokMbz+WZzOE\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1115,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":-500,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}}"
+  },
+  {
+    "name": "zero_totalprice",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1062,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 0,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-03-10",
+        "checkout": "2026-03-12"
+      },
+      "additionalneeds": "none"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"be-qzh0G/9oFMbQrzmamfirUMouNl4\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1124,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":0,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}}"
+  },
+  {
+    "name": "decimal_totalprice",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1054,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 99.99,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-03-10",
+        "checkout": "2026-03-12"
+      },
+      "additionalneeds": "none"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"bf-hze4OzqljcoLCzBQicPV8JornUM\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1134,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":99,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}}"
+  },
+  {
+    "name": "missing_fields_only_firstname",
+    "method": "POST",
+    "url": "/booking",
+    "status": 500,
+    "time_ms": 1123,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test"
+    },
+    "res_headers": {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Etag": "W/\"15-/6VXivhc2MKdLfIkLcUE47K6aH0\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "Internal Server Error"
+  },
+  {
+    "name": "invalid_date_format",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1044,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 100,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "10-03-2026",
+        "checkout": "12-03-2026"
+      },
+      "additionalneeds": "none"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"c0-vRegwwYyNmKJKBzK6gBcpIm54qQ\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1153,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-10-03\",\"checkout\":\"2026-12-03\"},\"additionalneeds\":\"none\"}}"
+  },
+  {
+    "name": "depositpaid_string",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1052,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 100,
+      "depositpaid": "yes",
+      "bookingdates": {
+        "checkin": "2026-03-10",
+        "checkout": "2026-03-12"
+      },
+      "additionalneeds": "none"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"c0-Q/Hi4fQ4uwtcXJAlpwBsP3k/+1Q\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1167,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}}"
+  },
+  {
+    "name": "extra_unknown_field",
+    "method": "POST",
+    "url": "/booking",
+    "status": 200,
+    "time_ms": 1090,
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Test",
+      "lastname": "User",
+      "totalprice": 100,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-03-10",
+        "checkout": "2026-03-12"
+      },
+      "additionalneeds": "none",
+      "foo": "bar"
+    },
+    "res_headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Etag": "W/\"c0-J6bXufHvegHXoac6bHovb9EOuSA\"",
+      "X-Powered-By": "Express"
+    },
+    "res_body_text": "{\"bookingid\":1173,\"booking\":{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}}"
+  }
+]

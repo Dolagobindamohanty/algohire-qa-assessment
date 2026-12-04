@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"Breakfast\"}"
+  },
+  "checkout_before_checkin": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-05\"},\"additionalneeds\":\"none\"}"
+  },
+  "same_day": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2026-03-20\",\"checkout\":\"2026-03-20\"},\"additionalneeds\":\"none\"}"
+  },
+  "negative_price": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":-500,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}"
+  },
+  "zero_price": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":0,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}"
+  },
+  "decimal_price": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":99,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}"
+  },
+  "invalid_date": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-10-03\",\"checkout\":\"2026-12-03\"},\"additionalneeds\":\"none\"}"
+  },
+  "depositpaid_string": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}"
+  },
+  "extra_field": {
+    "status": 200,
+    "body": "{\"firstname\":\"Test\",\"lastname\":\"User\",\"totalprice\":100,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-03-10\",\"checkout\":\"2026-03-12\"},\"additionalneeds\":\"none\"}"
+  }
+}

@@ -1,0 +1,203 @@
+[
+  {
+    "step": "1. Create token",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/auth",
+    "req_headers": {
+      "Content-Type": "application/json"
+    },
+    "req_body": {
+      "username": "admin",
+      "password": "password123"
+    },
+    "status": 200,
+    "time_ms": 1060,
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "27"
+    },
+    "res_body": {
+      "token": "9af392e5ec5c07e"
+    },
+    "assert_pass": true,
+    "expected_status": 200
+  },
+  {
+    "step": "2. Create booking",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "req_body": {
+      "firstname": "Road",
+      "lastname": "Map",
+      "totalprice": 150,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-04-10",
+        "checkout": "2026-04-12"
+      },
+      "additionalneeds": "Breakfast"
+    },
+    "status": 200,
+    "time_ms": 1008,
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "196"
+    },
+    "res_body": {
+      "bookingid": 1841,
+      "booking": {
+        "firstname": "Road",
+        "lastname": "Map",
+        "totalprice": 150,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-04-10",
+          "checkout": "2026-04-12"
+        },
+        "additionalneeds": "Breakfast"
+      }
+    },
+    "assert_pass": true,
+    "expected_status": 200
+  },
+  {
+    "step": "3. Get booking",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/1841",
+    "req_headers": {
+      "Accept": "application/json"
+    },
+    "req_body": null,
+    "status": 200,
+    "time_ms": 1036,
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "167"
+    },
+    "res_body": {
+      "firstname": "Road",
+      "lastname": "Map",
+      "totalprice": 150,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-04-10",
+        "checkout": "2026-04-12"
+      },
+      "additionalneeds": "Breakfast"
+    },
+    "assert_pass": true,
+    "expected_status": 200
+  },
+  {
+    "step": "4. Update booking (PUT)",
+    "method": "PUT",
+    "url": "https://restful-booker.herokuapp.com/booking/1841",
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Cookie": "token=9af392e5ec5c07e"
+    },
+    "req_body": {
+      "firstname": "Road",
+      "lastname": "Updated",
+      "totalprice": 200,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-04-11",
+        "checkout": "2026-04-13"
+      },
+      "additionalneeds": "Lunch"
+    },
+    "status": 200,
+    "time_ms": 1007,
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "168"
+    },
+    "res_body": {
+      "firstname": "Road",
+      "lastname": "Updated",
+      "totalprice": 200,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-04-11",
+        "checkout": "2026-04-13"
+      },
+      "additionalneeds": "Lunch"
+    },
+    "assert_pass": true,
+    "expected_status": 200
+  },
+  {
+    "step": "5. Partial update (PATCH)",
+    "method": "PATCH",
+    "url": "https://restful-booker.herokuapp.com/booking/1841",
+    "req_headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "Cookie": "token=9af392e5ec5c07e"
+    },
+    "req_body": {
+      "firstname": "Patched"
+    },
+    "status": 200,
+    "time_ms": 1009,
+    "res_headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "171"
+    },
+    "res_body": {
+      "firstname": "Patched",
+      "lastname": "Updated",
+      "totalprice": 200,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-04-11",
+        "checkout": "2026-04-13"
+      },
+      "additionalneeds": "Lunch"
+    },
+    "assert_pass": true,
+    "expected_status": 200
+  },
+  {
+    "step": "6. Delete booking",
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/1841",
+    "req_headers": {
+      "Cookie": "token=9af392e5ec5c07e"
+    },
+    "req_body": null,
+    "status": 201,
+    "time_ms": 1004,
+    "res_headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "content-length": "7"
+    },
+    "res_body": "Created",
+    "assert_pass": true,
+    "expected_status": 201
+  },
+  {
+    "step": "7. Confirm deleted (GET)",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/1841",
+    "req_headers": {
+      "Accept": "application/json"
+    },
+    "req_body": null,
+    "status": 404,
+    "time_ms": 1035,
+    "res_headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "content-length": "9"
+    },
+    "res_body": "Not Found",
+    "assert_pass": true,
+    "expected_status": 404
+  }
+]
