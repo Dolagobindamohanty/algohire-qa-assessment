@@ -15,16 +15,6 @@
       "key": "password",
       "value": "",
       "enabled": true
-    },
-    {
-      "key": "token",
-      "value": "",
-      "enabled": true
-    },
-    {
-      "key": "bookingId",
-      "value": "",
-      "enabled": true
     }
   ],
   "_postman_variable_scope": "environment",
