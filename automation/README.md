@@ -1,10 +1,19 @@
 # Automation (bonus)
 
-Not fully implemented in this pass due to time-boxing. Recommended next step:
-- Add Playwright tests for TC-003 (booking happy path), TC-004 (empty validation), TC-018/019 (admin auth).
-- Or add a small pytest + requests suite that runs the chained API flow (see `api/collection.json`).
+Small API smoke/chain test using Python + requests.
 
-Run pattern (if added):
-- `npm install && npx playwright test` (UI)
-- `pytest -q` (API)
-Credentials must be read from environment variables (never committed).
+## What it covers
+- Chained flow: auth -> create booking -> get -> put -> patch -> delete -> confirm 404
+- Assertions: status codes, key body fields, content-type, response time, token/bookingId chaining
+
+## Run
+```powershell
+cd D:\algohire-qa-assessment
+python -m pip install requests
+$env:RB_BASE_URL="https://restful-booker.herokuapp.com"
+$env:RB_USERNAME="admin"
+$env:RB_PASSWORD="password123"   # public demo credential; do not commit secrets
+python automation/test_api_chain.py
+```
+
+Credentials are read from environment variables (`RB_USERNAME`, `RB_PASSWORD`).
