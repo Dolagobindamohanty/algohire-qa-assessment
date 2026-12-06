@@ -1,12 +1,12 @@
 # QA Engineer Take-Home Assessment — Report
 
 **Candidate:** (submitted via repository owner)  
-**Date:** 2026-12-04  
-**Environment tested:** Windows 11 (local machine), Chrome/Edge (manual inspection), Python requests + curl for API; dbfiddle.uk/PostgreSQL target for SQL.  
+**Date:** 2026-12-06  
+**Environment tested:** Windows 11 (local machine), Chrome/Edge (manual inspection), Python requests + curl for API; db<>fiddle (PostgreSQL 16) for SQL.  
 **Targets:**
 - Website: https://automationintesting.online/ (Restful-booker-platform demo)
 - API: https://restful-booker.herokuapp.com/ (docs at /apidoc/index.html)
-- Data: provided PostgreSQL dataset (run logic verified locally in SQLite; SQL written for PostgreSQL)
+- Data: provided PostgreSQL dataset (queries executed on db<>fiddle, PostgreSQL 16; initial logic cross-checked locally in SQLite)
 
 ---
 
@@ -68,7 +68,7 @@ Automation in Testing Online is a demo bed-and-breakfast booking website ("Restf
 
 ## Part 2 — Exploratory Testing
 
-I ran 3 time-boxed exploratory sessions (45-60 min each) against the live targets on 2026-12-04. Evidence: `evidence/api-exploration-notes.md`, `evidence/api_readbacks.json`, `evidence/chain_log.json`, `evidence/homepage-structure.md`.
+I ran 3 time-boxed exploratory sessions (45-60 min each) against the live targets on 2026-12-04. Evidence: `evidence/api-exploration-results.json`, `evidence/api-readbacks.json`, `evidence/chain-log.json`, `evidence/homepage-structure.md`.
 
 ### Session 1 (60 min) — Public site: browse & booking flow (charter: guest happy path + input validation)
 - **Charter:** Explore the public booking flow as a first-time guest to learn how room selection, calendar, and booking submission behave; probe validation boundaries.
@@ -143,7 +143,7 @@ I ran 3 time-boxed exploratory sessions (45-60 min each) against the live target
 **Base URL:** https://restful-booker.herokuapp.com  
 **Docs:** /apidoc/index.html (api_data.json captured)  
 **Tool:** Python requests (Postman-equivalent). Collection exported as `api/collection.json`.  
-**Evidence:** `evidence/chain_log.json`, `evidence/api_readbacks.json`, `evidence/api-auth-tests.json`.
+**Evidence:** `evidence/chain-log.json`, `evidence/api-readbacks.json`, `evidence/api-auth-tests.json`.
 
 ### Collection & coverage
 - 22 requests total in `api/collection.json` (>=15 required): 7-request chained flow + 15 positive/negative/edge/auth/permission cases.
@@ -174,7 +174,7 @@ Assertions (in collection): status code, key body fields, Content-Type header, r
 |---|---|---|---|
 | D1 | Auth creates token (example shows 200 + token). No documented "bad credentials" response. | Wrong/missing credentials return `200` with `{"reason":"Bad credentials"}` (not 401/403). | `evidence/api-auth-tests.json` (auth_wrong_password/missing/empty/wrong_username) |
 | D2 | GetBooking examples are inconsistent: JSON/XML example shows `firstname` Sally/Brown in one place but URL-encoded example shows `firstname=Jim&lastname=Brown...checkin=2018-01-01` (different person/dates than JSON example). | Doc internally inconsistent; actual response returns the stored booking (varies). | apidoc `api_data.json` GetBooking success examples; live GET returns stored data as shown in readbacks |
-| D3 | CreateBooking implies typed fields (Number/Boolean/Date/String). Missing/invalid input behavior not documented. | Missing required fields returns `500 Internal Server Error` (should be 400 validation error). Invalid date format `10-03-2026` accepted and silently corrupted to `2026-10-03`. Decimal totalprice 99.99 truncated to 99. depositpaid "no" coerced to true. | `evidence/api_readbacks.json`, `evidence/api-exploration-notes.md` |
+| D3 | CreateBooking implies typed fields (Number/Boolean/Date/String). Missing/invalid input behavior not documented. | Missing required fields returns `500 Internal Server Error` (should be 400 validation error). Invalid date format `10-03-2026` accepted and silently corrupted to `2026-10-03`. Decimal totalprice 99.99 truncated to 99. depositpaid "no" coerced to true. | `evidence/api-readbacks.json`, `evidence/api-exploration-results.json` |
 | D4 | DeleteBooking success example shows `HTTP/1.1 201 Created` with field "OK String". | Actual returns `201` with body `Created` (not "OK"); status code also semantically odd for delete. | chain_log step 6: 201, body "Created" |
 
 ### Website vs API comparison (action in browser, replay/vary in API)
@@ -205,7 +205,7 @@ Total: 9 issues (5 API, 2 data, 2 UX/UI+integration). Includes non-obvious cases
 - **Actual result:** 200 OK, booking created (bookingid 1100). Read-back shows `checkin=2026-03-10, checkout=2026-03-05` persisted.
 - **Expected result:** 400 validation error; checkout must be on/after checkin (or after checkin per business rule). Server must reject invalid date ranges.
 - **Severity:** High. **Priority:** P0. Reason: corrupts core booking data, breaks availability calculations, can cause downstream billing/reporting errors.
-- **Evidence:** `evidence/api_readbacks.json` (checkout_before_checkin), `evidence/api-exploration-notes.md`.
+- **Evidence:** `evidence/api-readbacks.json` (checkout_before_checkin), `evidence/api-exploration-results.json`.
 
 ### BUG-API-02 — Invalid date format accepted and silently corrupted (day/month mangled)
 - **Type:** Bug (data corruption)
@@ -216,7 +216,7 @@ Total: 9 issues (5 API, 2 data, 2 UX/UI+integration). Includes non-obvious cases
 - **Actual:** 200 OK (bookingid 1153). Stored as `checkin=2026-10-03`, `checkout=2026-12-03` (values silently reinterpreted).
 - **Expected:** 400 validation error requiring ISO `YYYY-MM-DD`; never silently reinterpret ambiguous dates.
 - **Severity:** Critical. **Priority:** P0. Reason: silent corruption produces wrong stay dates without any error — worst kind of data bug.
-- **Evidence:** `evidence/api_readbacks.json` (invalid_date).
+- **Evidence:** `evidence/api-readbacks.json` (invalid_date).
 
 ### BUG-API-03 — Missing required fields returns 500 Internal Server Error
 - **Type:** Bug (error handling / API contract)
@@ -226,7 +226,7 @@ Total: 9 issues (5 API, 2 data, 2 UX/UI+integration). Includes non-obvious cases
 - **Actual:** `500 Internal Server Error` (body: "Internal Server Error").
 - **Expected:** `400 Bad Request` with clear validation message listing missing fields.
 - **Severity:** Medium. **Priority:** P1. Reason: 500 hides client error as server fault, breaks clients, pollutes monitoring, gives no actionable feedback.
-- **Evidence:** `evidence/api-exploration-notes.md` (missing_fields_only_firstname).
+- **Evidence:** `evidence/api-exploration-results.json` (missing_fields_only_firstname).
 
 ### BUG-API-04 — Decimal totalprice silently truncated (99.99 becomes 99)
 - **Type:** Bug (data loss / type handling)
@@ -237,7 +237,7 @@ Total: 9 issues (5 API, 2 data, 2 UX/UI+integration). Includes non-obvious cases
 - **Actual:** 200 OK; stored `totalprice` is `99` (truncated).
 - **Expected:** Either accept decimal as a decimal type with full precision, or reject with 400 stating integer/decimal rules. No silent truncation.
 - **Severity:** High. **Priority:** P1. Reason: silent money loss/miscalculation; financial data must not be truncated.
-- **Evidence:** `evidence/api_readbacks.json` (decimal_price).
+- **Evidence:** `evidence/api-readbacks.json` (decimal_price).
 
 ### BUG-API-05 — Auth failure returns 200 with "Bad credentials" (wrong status code)
 - **Type:** Bug / documentation mismatch
@@ -252,7 +252,7 @@ Total: 9 issues (5 API, 2 data, 2 UX/UI+integration). Includes non-obvious cases
 
 ### BUG-DATA-01 — Overlapping confirmed bookings for same room (double-booking)
 - **Type:** Data integrity bug
-- **Environment:** Provided PostgreSQL dataset, 2026-12-04; verified via SQLite/Postgres-compatible query.
+- **Environment:** Provided PostgreSQL dataset; query executed on db<>fiddle (PostgreSQL 16), 2026-12-06.
 - **Steps to reproduce:**
   1. Run query A3 from `sql/queries.sql`.
 - **Actual:** Bookings 1 (room 1, 2026-03-10 to 2026-03-14, confirmed) and 2 (room 1, 2026-03-12 to 2026-03-15, confirmed) overlap.
@@ -292,7 +292,7 @@ Total: 9 issues (5 API, 2 data, 2 UX/UI+integration). Includes non-obvious cases
 - **Actual:** API accepts and stores invalid data that UI would block. Server does not enforce business rules.
 - **Expected:** Server-side validation must enforce same (or stricter) rules as UI; API must reject invalid ranges/types with 400.
 - **Severity:** High. **Priority:** P0. Reason: any direct API client, bot, or bypass creates corrupt data; UI-only validation is insufficient.
-- **Evidence:** `evidence/api_readbacks.json`, `evidence/chain_log.json`, Part 4 comparison.
+- **Evidence:** `evidence/api-readbacks.json`, `evidence/chain-log.json`, Part 4 comparison.
 
 ---
 
