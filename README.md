@@ -9,7 +9,8 @@
 | API collection (Part 4, 22 requests) | `api/collection.json` |
 | SQL queries + audit (Part 5) | `sql/queries.sql` |
 | Evidence (API logs, Newman results, dbfiddle outputs, UI screenshots) | `evidence/` |
-| Automation (bonus: API chain test + screenshot helper) | `automation/` |
+| Automation (bonus: API chain test, demo + screenshot helpers) | `automation/` |
+| Video recording guide + rehearsal storyboard | `VIDEO_DEMO.md`, `video/storyboard.html` |
 | Walkthrough video (3 min max) | **TODO: add Google Drive/Loom link here (view access)** |
 
 ## Scope
@@ -48,6 +49,9 @@ newman run api/collection.json -e api/environment.json --env-var "password=$RB_P
 
 # Bonus automation (Python 3 + requests)
 RB_PASSWORD=... python automation/test_api_chain.py
+
+# Bug demo used in the video (creates, reads back, deletes its own booking)
+python automation/demo_invalid_date.py
 
 # Screenshots (Node + Playwright) and SQL evidence
 node automation/take-screenshots.js

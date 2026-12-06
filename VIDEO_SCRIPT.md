@@ -1,5 +1,7 @@
 # 3-Minute Walkthrough Script
 
+> Detailed click-by-click guide: `VIDEO_DEMO.md`. Visual rehearsal storyboard: `video/storyboard.html`.
+
 Target: 2:45-3:00. Assessment requirement: run chained API flow live and explain assertions, then reproduce your most important bug.
 
 ## 0:00-0:20 Intro

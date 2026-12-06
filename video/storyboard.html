@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algohire QA — 3-minute demo storyboard</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #171e26;
+    --panel2: #1d2630;
+    --line: #2c3743;
+    --text: #e6edf3;
+    --muted: #93a1b1;
+    --green: #3fb950;
+    --red: #f85149;
+    --amber: #d29922;
+    --blue: #58a6ff;
+    --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    padding: 14px 26px;
+    background: rgba(15,20,25,.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  header h1 { font-size: 18px; margin: 0; letter-spacing: .2px; }
+  header .tag {
+    font-size: 12px; color: var(--muted); border: 1px solid var(--line);
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  header .spacer { flex: 1; }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 80px; }
+  .lead { color: var(--muted); margin: 0 0 26px; font-size: 15px; }
+  .lead b { color: var(--text); }
+
+  .step { display: grid; grid-template-columns: 64px 1fr; gap: 18px; margin: 0 0 26px; }
+  .rail { position: relative; display: flex; justify-content: center; }
+  .rail::before {
+    content: ""; position: absolute; top: 44px; bottom: -30px; width: 2px;
+    background: linear-gradient(var(--line), transparent);
+  }
+  .step:last-child .rail::before { display: none; }
+  .num {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 16px;
+    background: var(--panel2); border: 1px solid var(--line);
+    color: var(--blue);
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 20px 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  }
+  .card h2 {
+    font-size: 17px; margin: 0 0 4px;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+  }
+  .time { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .say {
+    margin: 14px 0; padding: 12px 16px;
+    border-left: 3px solid var(--blue);
+    background: rgba(88,166,255,.08);
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+  }
+  .say::before {
+    content: "SAY"; display: block;
+    font-size: 10px; letter-spacing: 1.4px; color: var(--blue);
+    font-weight: 700; margin-bottom: 3px;
+  }
+  .action {
+    margin: 14px 0; padding: 12px 16px;
+    border-left: 3px solid var(--amber);
+    background: rgba(210,153,34,.08);
+    border-radius: 0 8px 8px 0;
+    font-size: 14.5px;
+  }
+  .action::before {
+    content: "DO"; display: block;
+    font-size: 10px; letter-spacing: 1.4px; color: var(--amber);
+    font-weight: 700; margin-bottom: 3px;
+  }
+  code, pre { font-family: Consolas, "Cascadia Mono", monospace; }
+  pre {
+    margin: 12px 0; padding: 13px 15px; overflow-x: auto;
+    background: #0b1015; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 13.5px; color: #d8e1ea;
+  }
+  .cmd { position: relative; }
+  .cmd button {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--panel2); color: var(--muted);
+    border: 1px solid var(--line); border-radius: 6px;
+    font-size: 11px; padding: 3px 8px; cursor: pointer;
+  }
+  .cmd button:hover { color: var(--text); }
+  table { width: 100%; border-collapse: collapse; margin: 13px 0; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  .ok { color: var(--green); font-weight: 600; white-space: nowrap; }
+  .bad { color: var(--red); font-weight: 600; white-space: nowrap; }
+  .pill { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .pill.g { color: var(--green); border-color: rgba(63,185,80,.45); background: rgba(63,185,80,.08); }
+  .pill.r { color: var(--red); border-color: rgba(248,81,73,.45); background: rgba(248,81,73,.08); }
+  .pill.b { color: var(--blue); border-color: rgba(88,166,255,.45); background: rgba(88,166,255,.08); }
+  .total { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .total div {
+    flex: 1; min-width: 140px; background: var(--panel2);
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+  }
+  .total b { display: block; font-size: 20px; }
+  .total span { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } .step { grid-template-columns: 44px 1fr; } .num { width: 36px; height: 36px; } }
+  .box-title { font-size: 11px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
+  .stored { color: var(--red); font-weight: 700; }
+  .input { color: var(--amber); }
+  .note { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .bug-highlight {
+    border: 1px solid rgba(248,81,73,.45);
+    background: rgba(248,81,73,.06);
+    border-radius: 10px; padding: 14px 16px; margin: 12px 0;
+  }
+  footer {
+    max-width: 1120px; margin: 0 auto; padding: 0 24px 60px;
+    color: var(--muted); font-size: 12.5px; text-align: center;
+  }
+  kbd {
+    background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px;
+    border-radius: 5px; padding: 1px 6px; font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Algohire QA — 3-minute walkthrough</h1>
+  <span class="tag">Live API flow</span>
+  <span class="tag">Assertions</span>
+  <span class="tag">P0 bug</span>
+  <span class="spacer"></span>
+  <span class="tag">Target: 2:45–3:00</span>
+</header>
+
+<main>
+  <p class="lead">
+    Rehearsal storyboard for the walkthrough video. Two PowerShell windows at
+    <b>D:\algohire-qa-assessment</b>. Keep this page on a second screen; the blue
+    boxes are the lines to say, the amber boxes are what to do.
+  </p>
+
+  <!-- 0 -->
+  <div class="step">
+    <div class="rail"><div class="num">0</div></div>
+    <div class="card">
+      <h2>Setup <span class="time">before recording</span></h2>
+      <div class="action">
+        Open two PowerShell windows in the repo. Font 16–18. Close notifications.
+        Rehearse once. Terminal A = chain, Terminal B = bug.
+      </div>
+      <pre class="cmd"><button onclick="copyCmd(this)">copy</button>cd D:\algohire-qa-assessment</pre>
+      <div class="note">Use only made-up data: <b>QA</b> / <b>DateBug</b>. Never show a real name, email, token, or password.</div>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <div class="step">
+    <div class="rail"><div class="num">1</div></div>
+    <div class="card">
+      <h2>Intro <span class="time">0:00–0:18</span></h2>
+      <div class="say">
+        Hi, I'm <b>[your name]</b>. This is my Algohire QA take-home submission. I tested
+        the <b>Restful-booker API live</b>, the <b>automationintesting.online</b> website,
+        and the <b>provided booking database</b> with PostgreSQL. I'll run my
+        <b>seven-step chained API flow</b> live and explain the assertions, then reproduce
+        my <b>highest-priority bug</b>.
+      </div>
+      <table>
+        <tr><th>Target</th><th>Where</th></tr>
+        <tr><td>API</td><td>https://restful-booker.herokuapp.com</td></tr>
+        <tr><td>Site</td><td>https://automationintesting.online</td></tr>
+        <tr><td>Repo</td><td>github.com/Dolagobindamohanty/algohire-qa-assessment</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="step">
+    <div class="rail"><div class="num">2</div></div>
+    <div class="card">
+      <h2>Run the chained flow <span class="time">0:18–1:35</span></h2>
+      <div class="action">Press Enter in Terminal A.</div>
+      <pre class="cmd"><button onclick="copyCmd(this)">copy</button>newman run api/collection.json -e api/environment.json --env-var "password=password123" --folder "Chained Flow (6+ dependent requests)"</pre>
+      <div class="say">
+        This is my Postman collection running through <b>Newman</b>. The seven requests are
+        chained with collection variables: the <b>token</b> from step one and the
+        <b>booking ID</b> from step two feed the later requests.
+      </div>
+      <div class="note">A Node <b>DeprecationWarning</b> may appear first — harmless. The run takes ~3–8 seconds.</div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="step">
+    <div class="rail"><div class="num">3</div></div>
+    <div class="card">
+      <h2>What the assertions prove <span class="time">talk while it runs</span></h2>
+      <table>
+        <tr><th>#</th><th>Request</th><th>Result</th><th>Assertions to call out</th></tr>
+        <tr><td>1</td><td>POST /auth</td><td class="ok">200 OK</td><td>token exists and is a string; JSON; under 3 s</td></tr>
+        <tr><td>2</td><td>POST /booking</td><td class="ok">200 OK</td><td>numeric bookingid; firstname/dates echoed; saved for later</td></tr>
+        <tr><td>3</td><td>GET /booking/{id}</td><td class="ok">200 OK</td><td>booking was actually persisted</td></tr>
+        <tr><td>4</td><td>PUT /booking/{id}</td><td class="ok">200 OK</td><td>lastname and price updated</td></tr>
+        <tr><td>5</td><td>PATCH /booking/{id}</td><td class="ok">200 OK</td><td>firstname changed, <b>lastname preserved</b></td></tr>
+        <tr><td>6</td><td>DELETE /booking/{id}</td><td class="ok">201 Created</td><td>201 + “Created” is odd but actual API behaviour</td></tr>
+        <tr><td>7</td><td>GET /booking/{id}</td><td class="ok">404 Not Found</td><td>deletion is real</td></tr>
+      </table>
+      <div class="total">
+        <div><span>Requests</span><b>7</b></div>
+        <div><span>Failed</span><b style="color:var(--green)">0</b></div>
+        <div><span>Assertions</span><b>27</b></div>
+        <div><span>Failed</span><b style="color:var(--green)">0</b></div>
+      </div>
+      <div class="say">
+        <b>Twenty-seven assertions, zero failures.</b> The IDs will differ on your run.
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="step">
+    <div class="rail"><div class="num">4</div></div>
+    <div class="card">
+      <h2>Reproduce the bug <span class="time">1:35–2:45</span></h2>
+      <div class="action">Switch to Terminal B, press Enter.</div>
+      <pre class="cmd"><button onclick="copyCmd(this)">copy</button>python automation/demo_invalid_date.py</pre>
+
+      <div class="two">
+        <div>
+          <div class="box-title">POST /booking — request body</div>
+          <pre>{
+  "firstname": "QA",
+  "lastname": "DateBug",
+  "totalprice": 123,
+  "depositpaid": true,
+  "bookingdates": {
+    "checkin":  <span class="input">"10-03-2026"</span>,
+    "checkout": <span class="input">"12-03-2026"</span>
+  },
+  "additionalneeds": "none"
+}</pre>
+        </div>
+        <div>
+          <div class="box-title">Response — 200 OK (should be 400)</div>
+          <pre>{
+  "bookingid": 2759,
+  "booking": {
+    "firstname": "QA",
+    "lastname": "DateBug",
+    "bookingdates": {
+      "checkin":  <span class="stored">"2026-10-03"</span>,
+      "checkout": <span class="stored">"2026-12-03"</span>
+    }
+  }
+}</pre>
+        </div>
+      </div>
+
+      <div class="bug-highlight">
+        <div class="box-title">GET /booking/{id} — read-back confirms it</div>
+        <pre style="margin:8px 0 0;border:none;background:transparent;padding:0">Input checkin : <span class="input">10-03-2026</span>   →  stored: <span class="stored">2026-10-03</span>
+Input checkout: <span class="input">12-03-2026</span>  →  stored: <span class="stored">2026-12-03</span></pre>
+      </div>
+
+      <div class="say">
+        Now my most important bug: <b>the API silently corrupts invalid dates</b>.
+        The request sends check-in <b>10-03-2026</b> and check-out <b>12-03-2026</b> —
+        day-month-year, <b>not</b> the required ISO format.
+        The API returns <b>200 OK</b> instead of a <b>400 validation error</b>, and creates
+        a booking. Reading it back, the stored dates are <b>2026-10-03</b> and
+        <b>2026-12-03</b> — <b>day and month are swapped</b>.
+        Expected: reject with 400. Actual: accept and silently store the wrong stay dates.
+        That is <b>P0</b>: wrong dates flow into availability, pricing, and confirmation
+        emails. The same missing validation also allows <b>checkout before check-in</b>,
+        which is <b>BUG-API-01</b> in the repo. The script deletes the test booking at the
+        end, so the public demo API is left clean.
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="step">
+    <div class="rail"><div class="num">5</div></div>
+    <div class="card">
+      <h2>Close <span class="time">2:45–3:00</span></h2>
+      <div class="say">
+        The test cases, API collection, SQL audit, bug reports, and this evidence are all
+        in my public GitHub repo. Thank you.
+      </div>
+      <div class="action">
+        Stop recording. Upload to Loom / Google Drive with “anyone with the link can view”.
+        Paste the link into README.md (index line and Video section), commit, push.
+      </div>
+      <pre class="cmd"><button onclick="copyCmd(this)">copy</button>git add README.md
+git commit -m "Add walkthrough video link"
+git push origin main</pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Full script: <b>VIDEO_DEMO.md</b> · Short version: <b>VIDEO_SCRIPT.md</b> · Evidence: <b>evidence/</b>
+</footer>
+
+<script>
+  function copyCmd(button) {
+    const text = button.parentElement.innerText.replace(/^copy\s*/i, '').trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        button.textContent = 'copied';
+        setTimeout(() => button.textContent = 'copy', 1200);
+      }).catch(() => select(button));
+    } else {
+      select(button);
+    }
+  }
+  function select(button) {
+    const range = document.createRange();
+    range.selectNodeContents(button.parentElement);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+</script>
+</body>
+</html>
