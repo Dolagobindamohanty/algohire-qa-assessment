@@ -11,7 +11,7 @@
 | Evidence (API logs, Newman results, dbfiddle outputs, UI screenshots) | `evidence/` |
 | Automation (bonus: API chain test, demo + screenshot helpers) | `automation/` |
 | Video recording guide + rehearsal storyboard | `VIDEO_DEMO.md`, `video/storyboard.html` |
-| Walkthrough video (3 min max) | **TODO: add Google Drive/Loom link here (view access)** |
+| Walkthrough video (3 min max) | https://drive.google.com/file/d/12ggDsjG49Z-wesqGZRYIhzRbzeoVzk9m/view?usp=drive_link (view access) |
 
 ## Scope
 - **Tested:** Restful-booker API (https://restful-booker.herokuapp.com) live with real requests; automationintesting.online public site inspected (structure/content/flows) and used for UI-vs-API comparison; provided booking DB audited with PostgreSQL SQL executed on db<>fiddle (PostgreSQL 16).
@@ -60,7 +60,8 @@ node automation/dbfiddle-screenshots.js
 For SQL, paste `sql/queries.sql` into db<>fiddle with engine **PostgreSQL 16**.
 
 ## Video
-**Walkthrough video (<=3 min):** TODO - record and paste Google Drive/Loom link with view access here and in submission form.
+**Walkthrough video (<=3 min):** https://drive.google.com/file/d/12ggDsjG49Z-wesqGZRYIhzRbzeoVzk9m/view?usp=drive_link (view access)
+
 Suggested content: run chained API flow live and explain assertions, then reproduce BUG-API-02 (invalid date silently corrupted) or BUG-API-01.
 
 ## AI tools used (short note)
